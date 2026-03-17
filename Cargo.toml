@@ -1,0 +1,31 @@
+[package]
+name = "plugin-llm-anthropic"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Pulse Contributors"]
+repository = "https://github.com/your-org/pulse"
+description = "Anthropic LLM direct API calls via host HTTP. Pattern B WIT plugin"
+
+[lib]
+name = "plugin_llm_anthropic"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "plugin-llm-anthropic"
+path = "src/main.rs"
+
+[dependencies]
+pulse-plugin-sdk = { path = "../../pulse/crates/pulse-plugin-sdk" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = "0.53"
+
+[dev-dependencies]
+pulse-plugin-test = { path = "../../pulse/crates/pulse-plugin-test", features = ["wasm-harness"] }
+serde_json = "1.0"
+tokio = { version = "1.40", features = ["full"] }
